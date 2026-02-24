@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUTODOC | WBR — YtD Article+Brand+Generic</title>
+  <style>
+    :root{
+      --bg:#f5f6f7;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --tab:#eef0f3;
+      --accent:#ff6a00;
+      --heat:#f3c6a6;
+      --heat2:#f0b88f;
+      --shadow: 0 6px 18px rgba(17,24,39,.08);
+      --radius:16px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background:var(--bg);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 18px;
+      background: #f2f2f2;
+      border-bottom:1px solid var(--line);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .brand .mark{
+      width:14px; height:14px; border-radius:3px;
+      background:var(--accent);
+      display:inline-block;
+      box-shadow: inset 0 0 0 3px #fff;
+    }
+    .brand .sep{
+      width:1px; height:18px; background:#cfd3da;
+      margin:0 6px;
+    }
+    .topbar .right{
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .tabs-wrap{ padding:10px 14px 0 14px; }
+    .tabs{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    .tab{
+      background:var(--tab);
+      border:1px solid var(--line);
+      padding:12px 14px;
+      border-radius: 18px 18px 0 0;
+      text-align:center;
+      font-weight:600;
+      color:#3b4250;
+      cursor:default;
+      user-select:none;
+    }
+    .tab.active{
+      background:var(--card);
+      border-bottom-color: transparent;
+      color:#111827;
+    }
+
+    .shell{ padding:0 14px 18px 14px; }
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:0 18px 18px 18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      min-height: calc(100vh - 118px);
+    }
+
+    .filters{
+      border-right:1px solid var(--line);
+      background:#fbfbfc;
+      padding:16px 14px;
+    }
+    .filters h3{
+      margin:0 0 10px 0;
+      font-size:14px;
+      line-height:1.2;
+    }
+    .filters .kpi{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+    .filters .kpi b{ color:var(--accent); }
+
+    .field{ margin:10px 0 12px; }
+    .field label{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin:0 0 6px;
+    }
+    .row2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    select{
+      width:100%;
+      padding:10px 10px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fff;
+      color:#111827;
+      outline:none;
+      font-size:13px;
+    }
+
+    .main{
+      padding:16px 14px;
+      overflow:auto;
+    }
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin:2px 0 14px;
+      font-style:italic;
+    }
+
+    .table-wrap{
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    table{
+      border-collapse:separate;
+      border-spacing:0;
+      width:1500px; /* чуть шире из-за is Kit */
+      font-size:12px;
+    }
+    thead th{
+      position:sticky;
+      top:0;
+      z-index:2;
+      background:#fff;
+      border-bottom:1px solid var(--line);
+      padding:10px 10px;
+      text-align:left;
+      font-weight:700;
+      color:#111827;
+      white-space:nowrap;
+    }
+    tbody td{
+      padding:10px 10px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+    }
+    tbody tr:last-child td{ border-bottom:none; }
+
+    .muted{ color:var(--muted); }
+    .num{ text-align:right; white-space:nowrap; }
+    .center{ text-align:center; }
+    .heat{ background:rgba(243,198,166,.65); }
+    .heat2{ background:rgba(240,184,143,.75); }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:11px;
+      color:#111827;
+      white-space:nowrap;
+    }
+    .badge .dot{
+      width:7px; height:7px; border-radius:50%;
+      background:var(--accent);
+      display:inline-block;
+    }
+
+    /* NEW: column width for is Kit */
+    th.kit, td.kit { width: 70px; }
+
+    @media (max-width: 980px){
+      .content{ grid-template-columns: 1fr; }
+      .filters{ border-right:none; border-bottom:1px solid var(--line); }
+      table{ width: 1350px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span>AUTODOC</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>WBR</span>
+    </div>
+    <div class="right">Last refresh: —</div>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <div class="tab">Overview</div>
+      <div class="tab">YtD</div>
+      <div class="tab active">YtD Article+Brand +Generic</div>
+      <div class="tab">Time Series</div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="panel">
+      <div class="content">
+        <!-- LEFT FILTERS -->
+        <aside class="filters">
+          <h3>Weekly Business Review</h3>
+          <div class="kpi"><b>YtD</b>&nbsp; Top-N SKU</div>
+
+          <div class="row2">
+            <div class="field">
+              <label>Week</label>
+              <select>
+                <option>Все</option>
+                <option>W01</option>
+                <option>W02</option>
+                <option>W03</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Month</label>
+              <select>
+                <option>Множественные…</option>
+                <option>Jan</option>
+                <option>Feb</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Generic</label>
+            <select>
+              <option>Brake discs and pads set (3405)</option>
+              <option>Brake pads</option>
+              <option>Oil filter</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Dept., category, subcategory</label>
+            <select>
+              <option>Bce</option>
+              <option>—</option>
+            </select>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>CM group</label>
+              <select><option>Bce</option></select>
+            </div>
+            <div class="field">
+              <label>Team</label>
+              <select><option>Bce</option></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Art no</label>
+            <select><option>Bce</option></select>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>Brand</label>
+              <select><option>Bce</option></select>
+            </div>
+            <div class="field">
+              <label>Is PB</label>
+              <select><option>Bce</option></select>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>Brand Classification</label>
+              <select><option>Bce</option></select>
+            </div>
+            <div class="field">
+              <label>& type</label>
+              <select><option>Bce</option></select>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>Supplier, group</label>
+              <select><option>Bce</option></select>
+            </div>
+            <div class="field">
+              <label>& is disabled</label>
+              <select><option>Bce</option></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Country, group</label>
+            <select><option>Bce</option></select>
+          </div>
+
+          <div class="field">
+            <label>Business unit, platform</label>
+            <select><option>—</option></select>
+          </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+          <div class="hint">
+            This visual displays only the <b>Top-N</b> SKUs. To adjust N, enter your number in the filter pane on the right — just click the visual first.
+          </div>
+
+          <div style="margin-bottom:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="badge"><span class="dot"></span>YtD Article+Brand +Generic</span>
+            <span class="badge"><span class="dot" style="background:#111827"></span>Heatmap = YoY%</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Article id</th>
+                  <th>Article no</th>
+                  <th>Brand</th>
+                  <th>Generic</th>
+                  <th class="center kit">is Kit</th>
+                  <th class="num">Revenue ’25</th>
+                  <th class="num">Revenue ’26</th>
+                  <th class="num">Revenue YoY%</th>
+                  <th class="num">COGS ’25</th>
+                  <th class="num">COGS ’26</th>
+                  <th class="num">COGS YoY%</th>
+                  <th class="num">Profit ’26</th>
+                  <th class="num">Profit YoY%</th>
+                  <th class="num">PM ’26</th>
+                  <th class="num">PM YoY%</th>
+                  <th class="num">ASP ’26</th>
+                  <th class="num">ASP YoY%</th>
+                  <th class="num">Units sold ’26</th>
+                  <th class="num">Units YoY%</th>
+                  <th class="num">COGS/unit ’26</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td class="muted">16630614</td>
+                  <td>V10-6743</td>
+                  <td>VAICO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit">1</td>
+                  <td class="num">€ 537</td>
+                  <td class="num">€ 5 457</td>
+                  <td class="num heat2">916,9%</td>
+                  <td class="num">€ 277</td>
+                  <td class="num">€ 3 064</td>
+                  <td class="num heat2">1005,2%</td>
+                  <td class="num">€ 2 393</td>
+                  <td class="num heat2">822,6%</td>
+                  <td class="num">43,9%</td>
+                  <td class="num heat">-4,5%</td>
+                  <td class="num">€ 89,5</td>
+                  <td class="num heat">-33,3%</td>
+                  <td class="num">61</td>
+                  <td class="num heat">1425%</td>
+                  <td class="num">50,23</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">7593229</td>
+                  <td>47361</td>
+                  <td>MAPCO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit"></td>
+                  <td class="num">€ 1 020</td>
+                  <td class="num">€ 4 173</td>
+                  <td class="num heat">309,1%</td>
+                  <td class="num">€ 675</td>
+                  <td class="num">€ 2 591</td>
+                  <td class="num heat">283,6%</td>
+                  <td class="num">€ 1 581</td>
+                  <td class="num heat">359,0%</td>
+                  <td class="num">37,9%</td>
+                  <td class="num heat">+4,1%</td>
+                  <td class="num">€ 101,8</td>
+                  <td class="num heat">-10,2%</td>
+                  <td class="num">41</td>
+                  <td class="num heat">356%</td>
+                  <td class="num">63,20</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">16630615</td>
+                  <td>V10-6744</td>
+                  <td>VAICO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit">1</td>
+                  <td class="num">€ 956</td>
+                  <td class="num">€ 2 962</td>
+                  <td class="num heat">209,9%</td>
+                  <td class="num">€ 523</td>
+                  <td class="num">€ 1 438</td>
+                  <td class="num heat">174,8%</td>
+                  <td class="num">€ 1 525</td>
+                  <td class="num heat">252,4%</td>
+                  <td class="num">51,5%</td>
+                  <td class="num heat">+6,2%</td>
+                  <td class="num">€ 60,5</td>
+                  <td class="num heat">-30,4%</td>
+                  <td class="num">49</td>
+                  <td class="num heat">345%</td>
+                  <td class="num">29,34</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">15094687</td>
+                  <td>V25-1509</td>
+                  <td>VAICO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit"></td>
+                  <td class="num">€ 237</td>
+                  <td class="num">€ 2 854</td>
+                  <td class="num heat2">1103,4%</td>
+                  <td class="num">€ 111</td>
+                  <td class="num">€ 1 835</td>
+                  <td class="num heat2">1549,7%</td>
+                  <td class="num">€ 1 019</td>
+                  <td class="num heat2">709,0%</td>
+                  <td class="num">35,7%</td>
+                  <td class="num heat">-17,4%</td>
+                  <td class="num">€ 51,9</td>
+                  <td class="num heat">-56,2%</td>
+                  <td class="num">55</td>
+                  <td class="num heat2">2650%</td>
+                  <td class="num">33,37</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">19918272</td>
+                  <td>KT 08 021</td>
+                  <td>BREMBO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit">1</td>
+                  <td class="num">€ 353</td>
+                  <td class="num">€ 2 563</td>
+                  <td class="num heat2">625,7%</td>
+                  <td class="num">€ 262</td>
+                  <td class="num">€ 1 933</td>
+                  <td class="num heat2">638,0%</td>
+                  <td class="num">€ 630</td>
+                  <td class="num heat2">590,6%</td>
+                  <td class="num">24,6%</td>
+                  <td class="num heat">-1,3%</td>
+                  <td class="num">€ 320,4</td>
+                  <td class="num heat">-9,3%</td>
+                  <td class="num">8</td>
+                  <td class="num heat">700%</td>
+                  <td class="num">241,62</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">16436903</td>
+                  <td>V10-6631</td>
+                  <td>VAICO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit"></td>
+                  <td class="num">€ 103</td>
+                  <td class="num">€ 2 423</td>
+                  <td class="num heat2">2253,5%</td>
+                  <td class="num">€ 44</td>
+                  <td class="num">€ 1 492</td>
+                  <td class="num heat2">3267,4%</td>
+                  <td class="num">€ 931</td>
+                  <td class="num heat2">1487,4%</td>
+                  <td class="num">38,4%</td>
+                  <td class="num heat">-18,5%</td>
+                  <td class="num">€ 47,5</td>
+                  <td class="num heat">-53,9%</td>
+                  <td class="num">51</td>
+                  <td class="num heat2">5000%</td>
+                  <td class="num">29,26</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">18975453</td>
+                  <td>KT 08 002</td>
+                  <td>BREMBO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit">1</td>
+                  <td class="num">€ 2 092</td>
+                  <td class="num">€ 2 375</td>
+                  <td class="num heat">13,5%</td>
+                  <td class="num">€ 1 068</td>
+                  <td class="num">€ 1 486</td>
+                  <td class="num heat">39,1%</td>
+                  <td class="num">€ 889</td>
+                  <td class="num heat">-13,1%</td>
+                  <td class="num">37,4%</td>
+                  <td class="num heat">-11,5%</td>
+                  <td class="num">€ 215,9</td>
+                  <td class="num heat">3,2%</td>
+                  <td class="num">11</td>
+                  <td class="num">10%</td>
+                  <td class="num">135,12</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">18975455</td>
+                  <td>KT 08 004</td>
+                  <td>BREMBO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit"></td>
+                  <td class="num">€ 736</td>
+                  <td class="num">€ 2 227</td>
+                  <td class="num heat">202,5%</td>
+                  <td class="num">€ 417</td>
+                  <td class="num">€ 1 544</td>
+                  <td class="num heat">269,9%</td>
+                  <td class="num">€ 683</td>
+                  <td class="num heat">114,4%</td>
+                  <td class="num">30,7%</td>
+                  <td class="num heat">-12,6%</td>
+                  <td class="num">€ 222,7</td>
+                  <td class="num heat">21,0%</td>
+                  <td class="num">10</td>
+                  <td class="num heat">150%</td>
+                  <td class="num">154,38</td>
+                </tr>
+
+                <tr>
+                  <td class="muted">15094656</td>
+                  <td>V10-5590</td>
+                  <td>VAICO</td>
+                  <td>Brake discs and pads set (3405)</td>
+                  <td class="center kit">1</td>
+                  <td class="num">€ 384</td>
+                  <td class="num">€ 2 184</td>
+                  <td class="num heat">468,3%</td>
+                  <td class="num">€ 211</td>
+                  <td class="num">€ 1 379</td>
+                  <td class="num heat">553,5%</td>
+                  <td class="num">€ 805</td>
+                  <td class="num heat">364,5%</td>
+                  <td class="num">36,9%</td>
+                  <td class="num heat">-8,2%</td>
+                  <td class="num">€ 47,5</td>
+                  <td class="num heat">-38,2%</td>
+                  <td class="num">46</td>
+                  <td class="num heat">820%</td>
+                  <td class="num">29,98</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
